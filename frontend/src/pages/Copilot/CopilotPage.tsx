@@ -14,6 +14,7 @@ import {
 import { Card, CardContent } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
+import { Markdown } from "../../components/Markdown";
 import { cn } from "../../utils/cn";
 import { useCopilotMutation, useEndpointsData } from "../../hooks/queries/useVyuhaQueries";
 
@@ -311,16 +312,8 @@ export function CopilotPage() {
                     ? "bg-slate-900 border-slate-950 text-white rounded-tr-none text-left" 
                     : "bg-white border-slate-200 text-slate-700 rounded-tl-none"
                 )}>
-                  {/* Markdown headings helper */}
-                  {msg.content.startsWith("###") ? (
-                    <div className="space-y-2">
-                      <h4 className="text-xs font-mono font-bold tracking-tight text-slate-900 border-b border-slate-100 pb-1">
-                        {msg.content.split("\n")[0].replace("###", "")}
-                      </h4>
-                      <p className="whitespace-pre-wrap leading-relaxed">
-                        {msg.content.split("\n").slice(1).join("\n")}
-                      </p>
-                    </div>
+                  {msg.role === "assistant" ? (
+                    <Markdown>{msg.content}</Markdown>
                   ) : (
                     <span className="whitespace-pre-wrap leading-relaxed">{msg.content}</span>
                   )}
@@ -345,7 +338,7 @@ export function CopilotPage() {
                         <li key={i} className="flex gap-2 min-w-0">
                           <span className="font-mono text-slate-500 shrink-0">[{i + 1}]</span>
                           {/^https?:\/\//i.test(s.url) ? (
-                            <a href={s.url} target="_blank" rel="noopener noreferrer" title={s.url} className="text-blue-700 hover:underline truncate">
+                            <a href={s.url} target="_blank" rel="noopener noreferrer" title={s.url} className="text-blue-700 dark:text-blue-400 hover:underline truncate">
                               {s.title}
                             </a>
                           ) : (
