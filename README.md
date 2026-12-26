@@ -8,7 +8,7 @@
 [![Frontend](https://img.shields.io/badge/Frontend-React%2018-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Backend](https://img.shields.io/badge/Backend-Fastify-000000?logo=fastify)](https://fastify.dev/)
 [![Database](https://img.shields.io/badge/Database-Supabase%20PostgreSQL-3ECF8E?logo=supabase)](https://supabase.com/)
-[![AI](https://img.shields.io/badge/AI-Groq%20Llama%203.3-orange)](https://groq.com/)
+[![AI](https://img.shields.io/badge/AI-You.com%20APIs-5468FF)](https://you.com/docs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#-license)
 
 </div>
@@ -70,7 +70,7 @@ Unlike traditional vulnerability scanners that simply list CVEs, VYUHA.AI correl
 |---|---|
 | **Frontend** | React 18 · TypeScript · Vite · Tailwind CSS · React Query · React Flow · Recharts · Framer Motion |
 | **Backend** | Node.js · Fastify · Supabase (PostgreSQL) · JWT Authentication |
-| **AI & Threat Intelligence** | Groq (Llama 3.3 / `openai/gpt-oss-120b`) · ChromaDB · NetworkX · NVD API · CISA KEV · MITRE ATT&CK · OpenVAS · Nmap |
+| **AI & Threat Intelligence** | You.com Research API · You.com Web Search API · ChromaDB · NetworkX · NVD API · CISA KEV · MITRE ATT&CK · OpenVAS · Nmap |
 
 ---
 
@@ -135,13 +135,13 @@ npm install
 
 ### 3. Configure Environment
 
-Create a `.env` file:
+Create a `backend/.env` file:
 
 ```env
 SUPABASE_URL=
 SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
-GROQ_API_KEY=
+YDC_API_KEY=
 NVD_API_KEY=
 ```
 
@@ -247,7 +247,7 @@ This starts:
    | `SUPABASE_URL` | Your Supabase project URL |
    | `SUPABASE_SERVICE_ROLE_KEY` | Your Supabase service role key |
    | `SUPABASE_JWT_SECRET` | Your Supabase JWT secret |
-   | `GROQ_API_KEY` | Your Groq API key |
+   | `YDC_API_KEY` | Your You.com API key (from you.com/platform) |
    | `NVD_API_KEY` | *(Optional)* Your NVD developer API key |
 
 ### Frontend Deployment (Vercel)

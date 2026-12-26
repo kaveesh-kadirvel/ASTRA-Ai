@@ -22,6 +22,7 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   isStreaming?: boolean;
+  sources?: { title: string; url: string }[];
   codeBlock?: { language: string; code: string };
   referenceCard?: { hostname: string; ip: string; cve?: string; severity: "critical" | "high" | "medium" | "low" };
 }
@@ -92,7 +93,7 @@ export function CopilotPage() {
     copilotMutation.mutate(queryText, {
       onSuccess: (data: any) => {
         setIsTyping(false);
-        const { answer } = data;
+        const { answer, sources } = data;
 
         // Parse code blocks from Markdown content
         const match = answer.match(/```(\w+)?\n([\s\S]+?)\n```/);
@@ -156,6 +157,7 @@ export function CopilotPage() {
                 last.content = cleanContent;
                 last.isStreaming = false;
                 last.codeBlock = codeBlock;
+                last.sources = sources;
                 last.referenceCard = referenceCard;
               }
               return updated;
@@ -332,6 +334,27 @@ export function CopilotPage() {
                       <pre className="whitespace-pre">{msg.codeBlock.code}</pre>
                     </CardContent>
                   </Card>
+                )}
+
+                {/* Web sources: numbers match the [n] citations in the answer */}
+                {msg.sources && msg.sources.length > 0 && (
+                  <div className="p-3.5 border border-slate-200 bg-white rounded-md shadow-sm text-left select-text">
+                    <span className="text-[10px] font-mono font-bold text-slate-500">Web sources</span>
+                    <ol className="mt-2 space-y-1.5">
+                      {msg.sources.map((s, i) => (
+                        <li key={i} className="flex gap-2 min-w-0">
+                          <span className="font-mono text-slate-500 shrink-0">[{i + 1}]</span>
+                          {/^https?:\/\//i.test(s.url) ? (
+                            <a href={s.url} target="_blank" rel="noopener noreferrer" title={s.url} className="text-blue-700 hover:underline truncate">
+                              {s.title}
+                            </a>
+                          ) : (
+                            <span className="truncate">{s.title}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
                 )}
 
                 {/* Host Reference Card link */}

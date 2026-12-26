@@ -7,10 +7,20 @@ function required(key: string): string {
   return val;
 }
 
+const RESEARCH_EFFORTS = ["lite", "standard", "deep"];
+
+function researchEffort(): string {
+  const val = process.env.YDC_RESEARCH_EFFORT || "lite";
+  if (!RESEARCH_EFFORTS.includes(val)) {
+    throw new Error(`YDC_RESEARCH_EFFORT must be one of: ${RESEARCH_EFFORTS.join(", ")}`);
+  }
+  return val;
+}
+
 export const config = {
   supabaseUrl: required("SUPABASE_URL"),
   supabaseServiceRoleKey: required("SUPABASE_SERVICE_ROLE_KEY"),
   port: parseInt(process.env.PORT || "8000"),
-  groqApiKey: required("GROQ_API_KEY"),
-  groqModel: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+  youApiKey: required("YDC_API_KEY"),
+  youResearchEffort: researchEffort(),
 };
