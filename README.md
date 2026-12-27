@@ -70,7 +70,7 @@ Unlike traditional vulnerability scanners that simply list CVEs, VYUHA.AI correl
 |---|---|
 | **Frontend** | React 18 · TypeScript · Vite · Tailwind CSS · React Query · React Flow · Recharts · Framer Motion |
 | **Backend** | Node.js · Fastify · Supabase (PostgreSQL) · JWT Authentication |
-| **AI & Threat Intelligence** | You.com Research API · You.com Web Search API · ChromaDB · NetworkX · NVD API · CISA KEV · MITRE ATT&CK · OpenVAS · Nmap |
+| **AI & Threat Intelligence** | You.com Research, Web Search and Answer APIs · ChromaDB · NetworkX · NVD API · CISA KEV · MITRE ATT&CK · OpenVAS · Nmap |
 
 ---
 

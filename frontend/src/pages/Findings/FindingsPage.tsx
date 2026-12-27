@@ -35,6 +35,7 @@ import { Input } from "../../components/ui/Input";
 import { StatusPill } from "../../components/ui/StatusPill";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { Skeleton } from "../../components/ui/Skeleton";
+import { ThreatIntelPanel } from "./ThreatIntelPanel";
 import { cn } from "../../utils/cn";
 import { toast } from "sonner";
 
@@ -466,6 +467,10 @@ export function FindingsPage() {
                   {selectedIncident.description}
                 </div>
 
+                {selectedIncident.cve_id && (
+                  <ThreatIntelPanel key={selectedIncident.cve_id} cveId={selectedIncident.cve_id} />
+                )}
+
                 {/* Scope parameters */}
                 <div className="space-y-2 border-t border-slate-100 pt-4">
                   <h4 className="text-[9px] font-mono font-bold tracking-wider theme-text-muted uppercase">Target Details</h4>
@@ -510,7 +515,7 @@ export function FindingsPage() {
                     variant="cyber" 
                     size="sm" 
                     className="w-full text-xs font-mono justify-center"
-                    onClick={() => navigate(`/copilot?query=review+${selectedIncident.id === "INC-2026-0041" ? "lsass+memory+dump" : "xz-backdoor+vulnerability"}`)}
+                    onClick={() => navigate(`/copilot?query=${encodeURIComponent(`Give me a remediation playbook for ${selectedIncident.cve_id || `"${selectedIncident.title.slice(0, 200)}"`} on ${selectedIncident.hostname}`)}`)}
                   >
                     <Sparkles className="mr-2 h-3.5 w-3.5" />
                     Ask AI Copilot for playbook

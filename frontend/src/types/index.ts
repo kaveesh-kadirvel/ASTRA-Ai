@@ -2,8 +2,16 @@ export type Severity = "critical" | "high" | "medium" | "low" | "safe";
 
 export type IncidentStatus = "active" | "investigating" | "resolved" | "suppressed";
 
+export interface ThreatIntel {
+  cveId: string;
+  checkedAt: string;
+  news: { title: string; url: string; publishedAt: string | null; summary: string }[];
+  fix: { answer: string; sources: { title: string; url: string }[] } | null;
+}
+
 export interface Incident {
   id: string;
+  cve_id?: string | null;
   title: string;
   category: string;
   severity: Severity;

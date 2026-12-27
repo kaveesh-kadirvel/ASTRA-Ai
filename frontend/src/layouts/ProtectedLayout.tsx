@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Navigate, Outlet, useSearchParams, useNavigate } from "react-router-dom";
+import { Navigate, Outlet, useNavigate } from "react-router-dom";
 import { Sparkles, Terminal, Send, ArrowRight, Trash2, Server, ChevronLeft, ChevronRight } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { Sidebar } from "../components/Sidebar";
@@ -8,12 +8,15 @@ import { CommandMenu } from "../components/CommandMenu";
 import { useCopilotMutation, useEndpointsData } from "../hooks/queries/useVyuhaQueries";
 import { Button } from "../components/ui/Button";
 import { Badge } from "../components/ui/Badge";
+import { Markdown } from "../components/Markdown";
+import { WebSources, type WebSource } from "../components/WebSources";
 import { cn } from "../utils/cn";
 
 interface Message {
   role: "user" | "assistant";
   content: string;
   isStreaming?: boolean;
+  sources?: WebSource[];
   codeBlock?: { language: string; code: string };
   referenceCard?: { hostname: string; ip: string; cve?: string; severity: "critical" | "high" | "medium" | "low" };
   actions?: Array<{ label: string; action: string; payload: string }>;
@@ -21,7 +24,6 @@ interface Message {
 
 export function ProtectedLayout() {
   const { isAuthenticated, isLoading } = useAuth();
-  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const { data: assets } = useEndpointsData();
@@ -94,17 +96,6 @@ export function ProtectedLayout() {
   const [isCopilotTyping, setIsCopilotTyping] = useState(false);
   const chatEndRef = React.useRef<HTMLDivElement>(null);
 
-  // Monitor search query parameters to open copilot automatically
-  useEffect(() => {
-    const query = searchParams.get("query");
-    if (query) {
-      setIsCopilotOpen(true);
-      handleSendCopilotMessage(decodeURIComponent(query).replace(/\+/g, " "));
-      // Clear query param so it doesn't trigger repeatedly
-      setSearchParams({});
-    }
-  }, [searchParams]);
-
   // Global keyboard shortcuts (Cmd+K / Ctrl+K for search)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -138,7 +129,7 @@ export function ProtectedLayout() {
     copilotMutation.mutate(contentText, {
       onSuccess: (data: any) => {
         setIsCopilotTyping(false);
-        const { answer } = data;
+        const { answer, sources } = data;
 
         // Parse code blocks from Markdown content
         const match = answer.match(/```(\w+)?\n([\s\S]+?)\n```/);
@@ -202,6 +193,7 @@ export function ProtectedLayout() {
                 last.content = cleanContent;
                 last.isStreaming = false;
                 last.codeBlock = codeBlock;
+                last.sources = sources;
                 last.referenceCard = referenceCard;
               }
               return updated;
@@ -355,7 +347,11 @@ export function ProtectedLayout() {
                   : "bg-white text-slate-700 border border-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700"
               )}>
                 {/* Text Content */}
-                <p className="whitespace-pre-line">{msg.content}</p>
+                {msg.role === "assistant" ? (
+                  <Markdown>{msg.content}</Markdown>
+                ) : (
+                  <p className="whitespace-pre-line">{msg.content}</p>
+                )}
 
                 {/* Code Block if any */}
                 {msg.codeBlock && (
@@ -367,6 +363,12 @@ export function ProtectedLayout() {
                     <pre className="p-3 text-[10px] font-mono text-brand-accent overflow-x-auto">
                       <code>{msg.codeBlock.code}</code>
                     </pre>
+                  </div>
+                )}
+
+                {msg.sources && msg.sources.length > 0 && (
+                  <div className="mt-3 border-t border-slate-200 pt-2 dark:border-slate-700">
+                    <WebSources sources={msg.sources} />
                   </div>
                 )}
 

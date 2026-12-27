@@ -1,5 +1,5 @@
 import { apiClient } from "./apiClient";
-import { IncidentStatus } from "../types";
+import { IncidentStatus, ThreatIntel } from "../types";
 
 export const findingsService = {
   getIncidents: async () => {
@@ -8,6 +8,10 @@ export const findingsService = {
   },
   updateIncidentStatus: async (id: string, status: IncidentStatus) => {
     const res = await apiClient.put(`/findings/${id}`, { status });
+    return res.data;
+  },
+  getThreatIntel: async (cveId: string): Promise<ThreatIntel> => {
+    const res = await apiClient.get(`/threat-intel/${cveId}`);
     return res.data;
   },
   resetTelemetry: async () => {

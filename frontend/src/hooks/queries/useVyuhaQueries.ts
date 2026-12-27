@@ -26,6 +26,17 @@ export function useIncidentsData() {
   });
 }
 
+export function useThreatIntel(cveId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ["threat-intel", cveId],
+    queryFn: () => findingsService.getThreatIntel(cveId),
+    enabled,
+    staleTime: Infinity, // each lookup uses paid You.com credits
+    gcTime: Infinity,
+    retry: false
+  });
+}
+
 export function useUpdateIncidentMutation() {
   const queryClient = useQueryClient();
   return useMutation({

@@ -15,6 +15,7 @@ import { Card, CardContent } from "../../components/ui/Card";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { Markdown } from "../../components/Markdown";
+import { WebSources, type WebSource } from "../../components/WebSources";
 import { cn } from "../../utils/cn";
 import { useCopilotMutation, useEndpointsData } from "../../hooks/queries/useVyuhaQueries";
 
@@ -23,7 +24,7 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   isStreaming?: boolean;
-  sources?: { title: string; url: string }[];
+  sources?: WebSource[];
   codeBlock?: { language: string; code: string };
   referenceCard?: { hostname: string; ip: string; cve?: string; severity: "critical" | "high" | "medium" | "low" };
 }
@@ -36,7 +37,7 @@ interface Thread {
 
 export function CopilotPage() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   const { data: assets } = useEndpointsData();
@@ -72,9 +73,13 @@ export function CopilotPage() {
   // Auto-fill query parameter if routed from other pages
   useEffect(() => {
     const urlQuery = searchParams.get("query");
-    if (urlQuery) {
+    if (!urlQuery) return;
+    // Deferred so StrictMode's extra mount is cancelled instead of paying for the query twice
+    const timer = setTimeout(() => {
       handleSendPrompt(urlQuery);
-    }
+      setSearchParams({}, { replace: true }); // so a refresh doesn't ask again
+    }, 0);
+    return () => clearTimeout(timer);
   }, [searchParams]);
 
   // Autoscroll chat logs
@@ -329,24 +334,9 @@ export function CopilotPage() {
                   </Card>
                 )}
 
-                {/* Web sources: numbers match the [n] citations in the answer */}
                 {msg.sources && msg.sources.length > 0 && (
-                  <div className="p-3.5 border border-slate-200 bg-white rounded-md shadow-sm text-left select-text">
-                    <span className="text-[10px] font-mono font-bold text-slate-500">Web sources</span>
-                    <ol className="mt-2 space-y-1.5">
-                      {msg.sources.map((s, i) => (
-                        <li key={i} className="flex gap-2 min-w-0">
-                          <span className="font-mono text-slate-500 shrink-0">[{i + 1}]</span>
-                          {/^https?:\/\//i.test(s.url) ? (
-                            <a href={s.url} target="_blank" rel="noopener noreferrer" title={s.url} className="text-blue-700 dark:text-blue-400 hover:underline truncate">
-                              {s.title}
-                            </a>
-                          ) : (
-                            <span className="truncate">{s.title}</span>
-                          )}
-                        </li>
-                      ))}
-                    </ol>
+                  <div className="p-3.5 border border-slate-200 bg-white rounded-md shadow-sm">
+                    <WebSources sources={msg.sources} />
                   </div>
                 )}
 
