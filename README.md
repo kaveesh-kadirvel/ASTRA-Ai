@@ -59,18 +59,6 @@ The client is in [`backend/src/services/youClient.ts`](backend/src/services/youC
 
 ---
 
-## ⚠️ Prototype Limitations
-
-ASTRA is a hackathon prototype. **Use it with test data only.**
-
-- **Authentication is not enforced.** The login screen accepts any credentials, and the backend treats a request with no token as an admin. Some routes, including `/dashboard`, have no auth check at all.
-- **Attack paths are partly scripted.** Generated routes follow demo templates that include placeholder nodes and sample CVEs.
-- **Nmap CVE matching is narrow.** Only a few service versions are mapped to CVEs or fallback findings.
-- **Some values are sample data**, including the compliance scores and the initial report list.
-- **Some state is held in memory** (isolation, terminated processes, report list, parts of settings) and resets when the backend restarts.
-
----
-
 ## 🏗️ Architecture
 
 ```text
@@ -140,8 +128,8 @@ ASTRA is a hackathon prototype. **Use it with test data only.**
 ### 1. Clone
 
 ```bash
-git clone https://github.com/Akshu121796/VYUHA-AI.git
-cd VYUHA-AI
+git clone https://github.com/kaveesh-kadirvel/ASTRA-Ai
+cd ASTRA-Ai
 ```
 
 ### 2. Install dependencies
@@ -168,6 +156,7 @@ FRONTEND_URL=http://localhost:5173
 SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
 
+//you.com apis
 YDC_API_KEY=
 YDC_RESEARCH_EFFORT=lite
 
@@ -219,11 +208,11 @@ npm run dev
 
 ## 🧪 Streamlit Prototype (optional)
 
-`aiml/vyuha.py` is an earlier standalone dashboard that also uses the You.com Search and Research APIs. The web app does not depend on it.
+`aiml/astra.py` is an earlier standalone dashboard that also uses the You.com Search and Research APIs. The web app does not depend on it.
 
 ```bash
 pip install -r aiml/requirements.txt
-streamlit run aiml/vyuha.py
+streamlit run aiml/astra.py
 ```
 
 ---
@@ -232,8 +221,8 @@ streamlit run aiml/vyuha.py
 
 | Service | URL |
 |---|---|
-| **Frontend (Vercel)** | https://vyuha-ai-virid.vercel.app |
-| **Backend (Render)** | https://vyuha-backend.onrender.com |
+| **Frontend (Vercel)** | [https://astra-ai.vercel.app](https://astra-ai-team404found.vercel.app/) |
+| **Backend (Render)** | [https://astra-backend.onrender.com](https://vyuha-backend-r0av.onrender.com) |
 
 ### Backend (Render)
 
