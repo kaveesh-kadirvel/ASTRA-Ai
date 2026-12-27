@@ -11,14 +11,19 @@ let cachedRules: Rule[] | null = null;
 // Rules rarely change mid-hackathon; cache after first load to avoid a DB
 // round-trip on every finding creation.
 async function loadRules(): Promise<Rule[]> {
-  if (cachedRules) return cachedRules;
+  if (cachedRules !== null) return cachedRules;
+
   const { data, error } = await db
     .from("vuln_category_rules")
     .select("category, keywords, priority")
     .order("priority", { ascending: false });
+
   if (error) throw new Error(error.message);
-  cachedRules = data ?? [];
-  return cachedRules;
+
+  const rules: Rule[] = data ?? [];
+  cachedRules = rules;
+
+  return rules;
 }
 
 export async function classifyVulnCategory(text: string | undefined | null): Promise<string | null> {
