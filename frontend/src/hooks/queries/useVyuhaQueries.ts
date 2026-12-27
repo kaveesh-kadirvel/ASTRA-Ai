@@ -1,4 +1,4 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { dashboardService } from "../../services/dashboardService";
 import { findingsService } from "../../services/findingsService";
 import { endpointService } from "../../services/endpointService";
@@ -14,7 +14,9 @@ import { IncidentStatus } from "../../types";
 export function useDashboardData() {
   return useQuery({
     queryKey: ["dashboard"],
-    queryFn: dashboardService.getDashboardData
+    queryFn: dashboardService.getDashboardData,
+    staleTime: 45 * 1000,
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -22,7 +24,9 @@ export function useDashboardData() {
 export function useIncidentsData() {
   return useQuery({
     queryKey: ["incidents"],
-    queryFn: findingsService.getIncidents
+    queryFn: findingsService.getIncidents,
+    staleTime: 45 * 1000,
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -33,7 +37,7 @@ export function useThreatIntel(cveId: string, enabled: boolean) {
     enabled,
     staleTime: Infinity, // each lookup uses paid You.com credits
     gcTime: Infinity,
-    retry: false
+    retry: false,
   });
 }
 
@@ -46,7 +50,7 @@ export function useUpdateIncidentMutation() {
       queryClient.invalidateQueries({ queryKey: ["incidents"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["attack-graph"] });
-    }
+    },
   });
 }
 
@@ -59,7 +63,7 @@ export function useResetTelemetryMutation() {
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["approvals"] });
       queryClient.invalidateQueries({ queryKey: ["attack-graph"] });
-    }
+    },
   });
 }
 
@@ -67,7 +71,9 @@ export function useResetTelemetryMutation() {
 export function useEndpointsData() {
   return useQuery({
     queryKey: ["endpoints"],
-    queryFn: endpointService.getEndpoints
+    queryFn: endpointService.getEndpoints,
+    staleTime: 60 * 1000,
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -75,7 +81,9 @@ export function useEndpointDetailData(id: string) {
   return useQuery({
     queryKey: ["endpoint", id],
     queryFn: () => endpointService.getEndpointById(id),
-    enabled: !!id
+    enabled: !!id,
+    staleTime: 45 * 1000,
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -87,7 +95,7 @@ export function useToggleIsolationMutation() {
       queryClient.invalidateQueries({ queryKey: ["endpoint", data.id] });
       queryClient.invalidateQueries({ queryKey: ["endpoints"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
-    }
+    },
   });
 }
 
@@ -98,7 +106,7 @@ export function useTerminateProcessMutation() {
       endpointService.terminateProcess(id, pid),
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["endpoint", data.id] });
-    }
+    },
   });
 }
 
@@ -106,14 +114,16 @@ export function useTerminateProcessMutation() {
 export function useAttackGraphData() {
   return useQuery({
     queryKey: ["attack-graph"],
-    queryFn: attackGraphService.getGraphNodes
+    queryFn: attackGraphService.getGraphNodes,
+    staleTime: 60 * 1000,
+    placeholderData: keepPreviousData,
   });
 }
 
 // 5. Copilot queries hook
 export function useCopilotMutation() {
   return useMutation({
-    mutationFn: (prompt: string) => copilotService.sendPrompt(prompt)
+    mutationFn: (prompt: string) => copilotService.sendPrompt(prompt),
   });
 }
 
@@ -121,7 +131,9 @@ export function useCopilotMutation() {
 export function useApprovalsData() {
   return useQuery({
     queryKey: ["approvals"],
-    queryFn: approvalService.getApprovals
+    queryFn: approvalService.getApprovals,
+    staleTime: 30 * 1000,
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -131,12 +143,11 @@ export function useResolveApprovalMutation() {
   return useMutation({
     mutationFn: ({ id, status }: { id: string; status: "approved" | "rejected" }) =>
       approvalService.decide(id, status),
-
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["approvals"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["attack-graph"] });
-    }
+    },
   });
 }
 
@@ -144,7 +155,9 @@ export function useResolveApprovalMutation() {
 export function useReportsData() {
   return useQuery({
     queryKey: ["reports"],
-    queryFn: reportsService.getReportsData
+    queryFn: reportsService.getReportsData,
+    staleTime: 2 * 60 * 1000,
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -154,7 +167,7 @@ export function useGenerateReportMutation() {
     mutationFn: reportsService.generateReport,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["reports"] });
-    }
+    },
   });
 }
 
@@ -162,7 +175,9 @@ export function useGenerateReportMutation() {
 export function useSettingsData() {
   return useQuery({
     queryKey: ["settings"],
-    queryFn: settingsService.getSettings
+    queryFn: settingsService.getSettings,
+    staleTime: 2 * 60 * 1000,
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -172,15 +187,19 @@ export function useUpdateSettingsMutation() {
     mutationFn: (settings: any) => settingsService.updateSettings(settings),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["settings"] });
-    }
+    },
   });
 }
 
-// 9. Notifications query hook
+// 9. Notifications query hook — smart polling paused in background tabs
 export function useNotificationsData() {
   return useQuery({
     queryKey: ["notifications"],
     queryFn: notificationsService.getNotifications,
-    refetchInterval: 5000
+    staleTime: 25 * 1000,
+    refetchInterval: 30 * 1000,
+    refetchIntervalInBackground: false,
+    retry: false,
+    placeholderData: keepPreviousData,
   });
 }

@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { Shield, Crown, Terminal } from "lucide-react";
+import { useNavigate, Link } from "react-router-dom";
+import { Shield, Crown, Terminal, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
-import { Button } from "../../components/ui/Button";
+import { AstraBrandMark } from "../../components/astra/AstraBrandMark";
 import { motion } from "framer-motion";
 
 export function RoleSelectionPage() {
@@ -11,130 +11,141 @@ export function RoleSelectionPage() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate("/");
+      navigate("/dashboard");
     }
   }, [isAuthenticated, navigate]);
 
   const containerVariants = {
-    hidden: { opacity: 0, y: 15 },
+    hidden: { opacity: 0, y: 12 },
     show: {
       opacity: 1,
       y: 0,
-      transition: {
-        duration: 0.4,
-        ease: [0.16, 1, 0.3, 1],
-        staggerChildren: 0.1
-      }
-    }
+      transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.08 },
+    },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 15 },
-    show: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } 
-    }
+    hidden: { opacity: 0, y: 12 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } },
   };
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center bg-slate-50 dark:bg-[#0b1220] p-6 transition-colors duration-300 select-none">
-      {/* Background grid */}
-      <div className="absolute inset-0 cyber-grid-overlay opacity-5 pointer-events-none" />
-      
-      {/* Glow ambient background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] bg-blue-650/[0.04] dark:bg-blue-650/[0.07] blur-[140px] rounded-full pointer-events-none" />
+    <div className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#080a0d] text-[#f0f1eb] p-6 select-none overflow-hidden">
+      {/* Subtle orbital/grid backdrop matching homepage */}
+      <div className="pointer-events-none absolute inset-0 cyber-grid-overlay opacity-60" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d4ff4f]/[0.05] blur-[140px]" />
 
-      <motion.div 
+      {/* Back to homepage */}
+      <Link
+        to="/"
+        className="absolute left-6 top-6 z-20 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#969b9b] transition-colors hover:text-[#d4ff4f]"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        <span>Back to home</span>
+      </Link>
+
+      <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="show"
-        className="relative z-10 w-full max-w-3xl flex flex-col items-center"
+        className="relative z-10 flex w-full max-w-3xl flex-col items-center"
       >
-        {/* Logo */}
-        <motion.div variants={itemVariants} className="flex items-center gap-2.5 mb-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-blue-500 bg-blue-600 text-white shadow-md">
-            <Shield className="h-5 w-5" />
-          </div>
-          <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white font-sans">
-            VYUHA<span className="text-blue-500">.AI</span>
+        {/* Brand mark */}
+        <motion.div variants={itemVariants} className="mb-2 flex items-center gap-3">
+          <AstraBrandMark className="h-8 w-8" />
+          <span className="text-2xl font-extrabold tracking-[-0.06em] text-[#f0f1eb]">
+            ASTRA<span className="text-[#d4ff4f]">.</span>AI
           </span>
         </motion.div>
-        <motion.p variants={itemVariants} className="text-[10px] font-mono font-bold tracking-[0.25em] text-slate-400 dark:text-slate-500 uppercase mb-8">
-          enterprise security operations console
+
+        <motion.p
+          variants={itemVariants}
+          className="mb-8 font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#969b9b]"
+        >
+          Enterprise Security Operations Console
         </motion.p>
 
         {/* Title */}
-        <motion.h1 variants={itemVariants} className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white font-sans text-center">
-          Welcome to VYUHA.AI
+        <motion.h1
+          variants={itemVariants}
+          className="text-center text-3xl font-semibold tracking-[-0.045em] text-[#f0f1eb] sm:text-4xl"
+        >
+          Welcome to <span className="text-[#d4ff4f]">ASTRA.AI</span>
         </motion.h1>
-        <motion.p variants={itemVariants} className="mt-2 text-sm text-slate-500 dark:text-slate-400 font-sans text-center max-w-md">
-          Select how you want to access the platform.
+        <motion.p
+          variants={itemVariants}
+          className="mt-2.5 max-w-md text-center text-sm text-[#969b9b]"
+        >
+          Select your operational workspace to continue.
         </motion.p>
 
-        {/* Cards container */}
-        <motion.div variants={itemVariants} className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-          {/* Card 1: Admin */}
-          <div 
+        {/* Role cards */}
+        <motion.div
+          variants={itemVariants}
+          className="mt-10 grid w-full grid-cols-1 gap-5 md:grid-cols-2"
+        >
+          {/* Administrator */}
+          <div
             onClick={() => navigate("/admin-login")}
-            className="group cursor-pointer rounded-[24px] border border-slate-200/80 bg-white/90 p-8 shadow-sm dark:border-slate-800 dark:bg-[#111827]/90 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:border-blue-500/50 hover:bg-blue-50/10 dark:hover:bg-blue-950/10 flex flex-col justify-between h-[320px] relative overflow-hidden"
+            className="group relative flex h-[300px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#111619] p-7 transition-all duration-200 hover:-translate-y-1 hover:border-[#d4ff4f]/50 hover:bg-[#151d16]"
           >
-            {/* Subtle card glow overlay on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-blue-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-            
-            <div className="space-y-4 relative z-10">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-blue-600 dark:border-blue-900/30 dark:bg-blue-950/20 dark:text-blue-400 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600">
-                <Crown className="h-6 w-6" />
+            <div className="space-y-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#d4ff4f]/25 bg-[#d4ff4f]/10 text-[#d4ff4f] transition-colors group-hover:bg-[#d4ff4f] group-hover:text-[#080a0d]">
+                <Crown className="h-5 w-5" />
               </div>
-              <h2 className="text-lg font-bold text-slate-950 dark:text-white font-sans flex items-center gap-1.5 pt-2">
-                👑 Administrator
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-sans leading-relaxed">
-                Manage endpoints, approve remediations, configure security policies and monitor the entire organization.
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#969b9b]">
+                  01 / Full Access
+                </p>
+                <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#f0f1eb]">
+                  Administrator
+                </h2>
+              </div>
+              <p className="text-xs leading-relaxed text-[#969b9b]">
+                Manage endpoints, approve remediations, configure security policies, and monitor the entire organization.
               </p>
             </div>
-            <Button 
-              variant="default"
-              size="lg"
-              className="mt-6 w-full text-xs font-semibold h-10 tracking-wide rounded-xl pointer-events-none group-hover:bg-blue-700 transition-colors relative z-10"
-            >
-              Continue as Administrator
-            </Button>
+            <div className="flex items-center justify-between rounded-xl bg-[#d4ff4f] px-4 py-3 text-xs font-bold text-[#080a0d] transition-transform group-hover:translate-x-0.5">
+              <span>Continue as Administrator</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </div>
           </div>
 
-          {/* Card 2: Analyst */}
-          <div 
+          {/* Security Analyst */}
+          <div
             onClick={() => navigate("/analyst-login")}
-            className="group cursor-pointer rounded-[24px] border border-slate-200/80 bg-white/90 p-8 shadow-sm dark:border-slate-800 dark:bg-[#111827]/90 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:border-purple-500/50 hover:bg-purple-50/10 dark:hover:bg-purple-950/10 flex flex-col justify-between h-[320px] relative overflow-hidden"
+            className="group relative flex h-[300px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#111619] p-7 transition-all duration-200 hover:-translate-y-1 hover:border-purple-400/50"
           >
-            {/* Subtle card glow overlay on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 to-purple-500/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-            
-            <div className="space-y-4 relative z-10">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-purple-100 bg-purple-50 text-purple-600 dark:border-purple-900/30 dark:bg-purple-950/20 dark:text-purple-400 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-purple-600 group-hover:text-white group-hover:border-purple-600">
-                <Shield className="h-6 w-6" />
+            <div className="space-y-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-purple-500/25 bg-purple-500/10 text-purple-300 transition-colors group-hover:bg-purple-500 group-hover:text-white">
+                <Shield className="h-5 w-5" />
               </div>
-              <h2 className="text-lg font-bold text-slate-950 dark:text-white font-sans flex items-center gap-1.5 pt-2">
-                🛡 Security Analyst
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-sans leading-relaxed">
-                Investigate alerts, analyze attack routes, review weaknesses and interact with the AI Security Copilot.
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#969b9b]">
+                  02 / Investigation
+                </p>
+                <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#f0f1eb]">
+                  Security Analyst
+                </h2>
+              </div>
+              <p className="text-xs leading-relaxed text-[#969b9b]">
+                Investigate alerts, trace attack paths, review vulnerabilities, and collaborate with Astra Intelligence.
               </p>
             </div>
-            <Button 
-              variant="neutral"
-              size="lg"
-              className="mt-6 w-full text-xs font-semibold h-10 tracking-wide rounded-xl pointer-events-none group-hover:bg-purple-600 group-hover:text-white group-hover:border-purple-600 transition-all relative z-10"
-            >
-              Continue as Analyst
-            </Button>
+            <div className="flex items-center justify-between rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-semibold text-[#f0f1eb] transition-colors group-hover:border-purple-400/50 group-hover:bg-purple-500/20">
+              <span>Continue as Analyst</span>
+              <ArrowUpRight className="h-4 w-4 text-purple-300" />
+            </div>
           </div>
         </motion.div>
 
         {/* Footer */}
-        <motion.div variants={itemVariants} className="flex items-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500 font-mono mt-16">
-          <Terminal className="h-3.5 w-3.5" />
-          <span>VYUHA SOC DISPATCHER // MULTI-ROUTING GATEWAY</span>
+        <motion.div
+          variants={itemVariants}
+          className="mt-14 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#6d7373]"
+        >
+          <Terminal className="h-3.5 w-3.5 text-[#d4ff4f]" />
+          <span>ASTRA SOC Dispatcher // Multi-Role Gateway</span>
         </motion.div>
       </motion.div>
     </div>

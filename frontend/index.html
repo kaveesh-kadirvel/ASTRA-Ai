@@ -6,21 +6,27 @@
       (() => {
         try {
           const storedTheme = localStorage.getItem("vyuha-theme");
-          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          const isDark = storedTheme ? storedTheme === "dark" : prefersDark;
+          // Default to ASTRA dark editorial theme unless user explicitly chose light
+          const isDark = storedTheme ? storedTheme === "dark" : true;
           document.documentElement.classList.toggle("dark", isDark);
           document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-        } catch (_) {}
+        } catch (_) {
+          document.documentElement.classList.add("dark");
+        }
       })();
     </script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4ff4f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VYUHA.AI | Cyber Security Operations & XDR Dashboard</title>
-    <meta name="description" content="VYUHA.AI delivers advanced security posture monitoring, automated endpoint vulnerability detection, lateral threat movement analytics, and AI-assisted Incident Response." />
-    <!-- Google Fonts: Inter (Sans) & JetBrains Mono (Code/Logs) -->
+    <meta name="theme-color" content="#080a0d" />
+    <title>ASTRA.AI — Security, in orbit.</title>
+    <meta name="description" content="ASTRA AI delivers advanced security posture monitoring, automated endpoint vulnerability detection, lateral threat movement analytics, and AI-assisted Incident Response." />
+    <!-- Google Fonts: Inter, JetBrains Mono, Manrope & DM Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- GSAP + ScrollTrigger for ASTRA AI public homepage -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   </head>
   <body class="bg-background text-foreground font-sans antialiased overflow-x-hidden">
     <div id="root"></div>

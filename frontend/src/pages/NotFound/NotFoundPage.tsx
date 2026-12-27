@@ -46,7 +46,7 @@ export function NotFoundPage() {
             variant="cyber"
             size="sm"
             className="w-full font-mono text-[10px] justify-center mt-2"
-            onClick={() => navigate("/")}
+            onClick={() => navigate("/dashboard")}
           >
             <Home className="mr-1.5 h-3.5 w-3.5" />
             RETURN TO OPERATIONS HUB

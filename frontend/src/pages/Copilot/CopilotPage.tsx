@@ -43,12 +43,12 @@ export function CopilotPage() {
   const { data: assets } = useEndpointsData();
   const copilotMutation = useCopilotMutation();
 
-  // Thread History list state
+  // Thread History list state (demo timestamps within Dec 21–26, 2026 IST)
   const [threads, setThreads] = useState<Thread[]>([
-    { id: "1", title: "[Triage] xz-utils supply chain", timestamp: "03:42" },
-    { id: "2", title: "[Containment] LSASS memory dump", timestamp: "03:38" },
-    { id: "3", title: "[Audit] SSH Brute Force Campaign", timestamp: "02:15" },
-    { id: "4", title: "[Policy] Block RDP lateral routes", timestamp: "01:05" }
+    { id: "1", title: "[Triage] xz-utils supply chain", timestamp: "26 Dec, IST" },
+    { id: "2", title: "[Containment] LSASS memory dump", timestamp: "25 Dec, IST" },
+    { id: "3", title: "[Audit] SSH Brute Force Campaign", timestamp: "24 Dec, IST" },
+    { id: "4", title: "[Policy] Block RDP lateral routes", timestamp: "22 Dec, IST" }
   ]);
   const [activeThreadId, setActiveThreadId] = useState<string>("1");
 
@@ -56,7 +56,7 @@ export function CopilotPage() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hello! I am VYUHA.AI Security Copilot. I scan system logs, triage endpoint CVE exposures, and deploy Palo Alto edge containment playbooks. How can I assist your SOC analysis today?"
+      content: "Hello! I am ASTRA.AI Security Copilot. I scan system logs, triage endpoint CVE exposures, and deploy Palo Alto edge containment playbooks. How can I assist your SOC analysis today?"
     }
   ]);
   

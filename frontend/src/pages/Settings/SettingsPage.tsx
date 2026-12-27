@@ -25,6 +25,8 @@ import { Input } from "../../components/ui/Input";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { cn } from "../../utils/cn";
 import { toast } from "sonner";
+import { PageHeader, ErrorState, LoadingState } from "../../components/astra";
+import { getDemoWeekDate } from "../../utils/dateUtils";
 
 interface ApiKeyItem {
   id: string;
@@ -37,7 +39,7 @@ interface ApiKeyItem {
 export function SettingsPage() {
   const navigate = useNavigate();
   const { user, updateUser } = useAuth();
-  const { data: settings, isLoading } = useSettingsData();
+  const { data: settings, isLoading, isError, refetch } = useSettingsData();
   const updateSettings = useUpdateSettingsMutation();
   
   // Active configuration Tab
@@ -58,11 +60,11 @@ export function SettingsPage() {
   const [slackWebhook, setSlackWebhook] = useState("https://hooks.slack.com/services/T00/B00/X00");
   const [syslogServer, setSyslogServer] = useState("10.120.50.44:514");
 
-  // API Keys state
+  // API Keys state (demo dates aligned to current week Dec 21–26, 2026 IST)
   const [showKeyId, setShowKeyId] = useState<string | null>(null);
   const [apiKeys, setApiKeys] = useState<ApiKeyItem[]>([
-    { id: "key-1", name: "Palo Alto Edge Collector", key: "vyuha_live_pk_88d29a1a44c4b223", created: "2026-06-12", status: "active" },
-    { id: "key-2", name: "Sentinel Workstation Agent", key: "vyuha_live_pk_12d09f3b14a2b918", created: "2026-07-02", status: "active" }
+    { id: "key-1", name: "Palo Alto Edge Collector", key: "astra_live_pk_88d29a1a44c4b223", created: getDemoWeekDate("api-key-palo-alto"), status: "active" },
+    { id: "key-2", name: "Sentinel Workstation Agent", key: "astra_live_pk_12d09f3b14a2b918", created: getDemoWeekDate("api-key-sentinel"), status: "active" }
   ]);
 
   // Preferences toggles
@@ -89,14 +91,20 @@ export function SettingsPage() {
     }
   }, [settings]);
 
-  if (isLoading || !settings) {
+  if (isError && !settings) {
     return (
       <div className="space-y-6">
-        <div className="h-10 w-48 bg-slate-200/60 animate-pulse rounded-md" />
-        <div className="grid grid-cols-1 xl:grid-cols-4 gap-6 items-start mt-4">
-          <Skeleton className="h-[200px] w-full xl:col-span-1 rounded-md" />
-          <Skeleton className="h-[300px] w-full xl:col-span-3 rounded-md" />
-        </div>
+        <PageHeader kicker="09 / System" title="Settings" description="Configure operator profile, webhooks, policies, and API ingestion keys." />
+        <ErrorState title="Could not load settings" onRetry={() => refetch()} />
+      </div>
+    );
+  }
+
+  if (isLoading && !settings) {
+    return (
+      <div className="space-y-6">
+        <PageHeader kicker="09 / System" title="Settings" description="Configure operator profile, webhooks, policies, and API ingestion keys." />
+        <LoadingState label="Loading workspace configuration..." />
       </div>
     );
   }
@@ -167,7 +175,7 @@ export function SettingsPage() {
           </p>
         </div>
         <div>
-          <Button variant="ghost" size="icon" className="h-7 w-7 text-slate-400" onClick={() => navigate("/")}>
+          <Button variant="ghost" size="icon" className="h-7 w-7 text-slate-400" onClick={() => navigate("/dashboard")}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </div>

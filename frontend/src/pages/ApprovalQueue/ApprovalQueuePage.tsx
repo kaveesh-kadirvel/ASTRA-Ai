@@ -17,29 +17,37 @@ import { Dialog, DialogHeader, DialogTitle, DialogDescription } from "../../comp
 import { Skeleton } from "../../components/ui/Skeleton";
 import { cn } from "../../utils/cn";
 import { toast } from "sonner";
+import { PageHeader, ErrorState, LoadingState } from "../../components/astra";
 
 export function ApprovalQueuePage() {
-  const { data: tasks, isLoading } = useApprovalsData();
+  const { data: tasks, isLoading, isError, refetch } = useApprovalsData();
   const resolveMutation = useResolveApprovalMutation();
 
   // Modal states
   const [selectedTask, setSelectedTask] = useState<ApprovalTask | null>(null);
   const [modalType, setModalType] = useState<"approve" | "reject" | null>(null);
 
-  if (isLoading || !tasks) {
+  if (isError && !tasks) {
     return (
       <div className="space-y-6">
-        <div className="h-10 w-48 bg-slate-200/60 animate-pulse rounded-md" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-          <Skeleton className="h-[200px] w-full rounded-md" />
-          <Skeleton className="h-[200px] w-full rounded-md" />
-        </div>
+        <PageHeader kicker="07 / Response Center" title="Approval Queue" description="Review and authorize high-impact containment playbooks." />
+        <ErrorState title="Could not load approval queue" onRetry={() => refetch()} />
       </div>
     );
   }
 
-  const pendingTasks = tasks.filter((t: ApprovalTask) => t.status === "pending");
-  const completedTasks = tasks.filter((t: ApprovalTask) => t.status !== "pending");
+  if (isLoading && !tasks) {
+    return (
+      <div className="space-y-6">
+        <PageHeader kicker="07 / Response Center" title="Approval Queue" description="Review and authorize high-impact containment playbooks." />
+        <LoadingState label="Loading pending containment requests..." />
+      </div>
+    );
+  }
+
+  const taskList = tasks || [];
+  const pendingTasks = taskList.filter((t: ApprovalTask) => t.status === "pending");
+  const completedTasks = taskList.filter((t: ApprovalTask) => t.status !== "pending");
 
   const handleOpenModal = (task: ApprovalTask, type: "approve" | "reject") => {
     setSelectedTask(task);

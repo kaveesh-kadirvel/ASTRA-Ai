@@ -17,18 +17,28 @@ export function EmptyState({
   description,
   actionLabel,
   onAction,
-  icon = <ShieldAlert className="h-7 w-7 text-slate-400" />,
+  icon = <ShieldAlert className="h-6 w-6 text-[#d4ff4f]" />,
   ...props
 }: EmptyStateProps) {
   return (
-    <div className={cn("flex min-h-[240px] flex-col items-center justify-center rounded-[24px] border border-dashed border-slate-200 bg-slate-50/70 p-8 text-center shadow-sm", className)} {...props}>
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-500 shadow-sm">
+    <div
+      className={cn(
+        "flex min-h-[220px] flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-secondary)] p-8 text-center",
+        className
+      )}
+      {...props}
+    >
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#d4ff4f]/20 bg-[#d4ff4f]/5">
         {icon}
       </div>
-      <h4 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-800">{title}</h4>
-      <p className="mt-2 max-w-[280px] text-sm leading-6 text-slate-500">{description}</p>
+      <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--text-primary)]">
+        {title}
+      </h4>
+      <p className="mt-2 max-w-[320px] text-xs leading-relaxed text-[var(--text-muted)]">
+        {description}
+      </p>
       {actionLabel && onAction && (
-        <Button variant="cyber" size="sm" onClick={onAction} className="mt-5">
+        <Button variant="cyber" size="sm" onClick={onAction} className="mt-5 font-mono text-[10px] uppercase tracking-wider">
           {actionLabel}
         </Button>
       )}

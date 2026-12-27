@@ -31,27 +31,32 @@ import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from ".
 import { StatusPill } from "../../components/ui/StatusPill";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { cn } from "../../utils/cn";
+import { PageHeader, ErrorState, LoadingState } from "../../components/astra";
+import { formatISTDateTime, formatISTTime, getDemoWeekTimestamp } from "../../utils/dateUtils";
 
 export function EndpointDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  const { data: endpoint, isLoading } = useEndpointDetailData(id || "");
+  const { data: endpoint, isLoading, isError, refetch } = useEndpointDetailData(id || "");
   const toggleIsolation = useToggleIsolationMutation();
   const terminateProcess = useTerminateProcessMutation();
   const [activeTab, setActiveTab] = useState<"overview" | "vulns" | "processes" | "logs" | "recommendations">("overview");
 
+  if (isError && !endpoint) {
+    return (
+      <div className="space-y-6">
+        <PageHeader kicker="03 / Endpoint Telemetry" title={id || "Endpoint Details"} />
+        <ErrorState title="Could not load endpoint details" onRetry={() => refetch()} />
+      </div>
+    );
+  }
+
   if (isLoading || !endpoint) {
     return (
-      <div className="space-y-6 p-6">
-        <Skeleton className="h-16 w-full" />
-        <Skeleton className="h-[120px] w-full mt-4" />
-        <div className="flex gap-2 border-b border-border/60 pb-2 mt-4">
-          <Skeleton className="h-8 w-24" />
-          <Skeleton className="h-8 w-24" />
-          <Skeleton className="h-8 w-24" />
-        </div>
-        <Skeleton className="h-64 w-full mt-4" />
+      <div className="space-y-6">
+        <PageHeader kicker="03 / Endpoint Telemetry" title={id || "Endpoint Details"} />
+        <LoadingState label="Loading endpoint telemetry..." />
       </div>
     );
   }
@@ -75,21 +80,21 @@ export function EndpointDetailsPage() {
     toggleIsolation.mutate(endpoint.id);
   };
 
-  // Timeline events specific to host
+  // Timeline events specific to host (demo week Dec 21–26, 2026 IST)
   const hostEvents = [
-    { time: "03:42:00 Z", desc: "Network socket isolation request registered.", type: "system" },
-    { time: "03:38:00 Z", desc: "Suspicious administrative PowerShell invoke flagged.", type: "warning" },
-    { time: "02:15:10 Z", desc: "Anti-malware baseline scan completed.", type: "info" },
-    { time: "01:05:44 Z", desc: "Active Directory policy sync completed.", type: "info" }
+    { time: formatISTTime(getDemoWeekTimestamp(`evt-${endpoint.id}-1`)), desc: "Network socket isolation request registered.", type: "system" },
+    { time: formatISTTime(getDemoWeekTimestamp(`evt-${endpoint.id}-2`)), desc: "Suspicious administrative PowerShell invoke flagged.", type: "warning" },
+    { time: formatISTTime(getDemoWeekTimestamp(`evt-${endpoint.id}-3`)), desc: "Anti-malware baseline scan completed.", type: "info" },
+    { time: formatISTTime(getDemoWeekTimestamp(`evt-${endpoint.id}-4`)), desc: "Active Directory policy sync completed.", type: "info" }
   ];
 
-  // Trace logs mock specific to host
+  // Trace logs mock specific to host (demo week Dec 21–26, 2026 IST)
   const traceLogs = [
-    `[2026-07-12 03:42:00] [INFO] Scan agent version 2.4.1 checking in.`,
-    `[2026-07-12 03:41:04] [WARN] Process spawn: powershell.exe -ExecutionPolicy Bypass -NoProfile -EncodedCommand Q2xlYXI...`,
-    `[2026-07-12 03:38:10] [ALERT] LSASS process memory dump dump query recorded on PID 652 by NT AUTHORITY\\SYSTEM`,
-    `[2026-07-12 03:37:05] [INFO] Connection established: RDP session from 10.120.40.112:54890`,
-    `[2026-07-12 03:12:44] [INFO] DNS lookup: ad-dc-windows-01.vyuha.internal resolved to ${endpoint.ip}`,
+    `[${formatISTDateTime(getDemoWeekTimestamp(`log-${endpoint.id}-1`))}] [INFO] Scan agent version 2.4.1 checking in.`,
+    `[${formatISTDateTime(getDemoWeekTimestamp(`log-${endpoint.id}-2`))}] [WARN] Process spawn: powershell.exe -ExecutionPolicy Bypass -NoProfile -EncodedCommand Q2xlYXI...`,
+    `[${formatISTDateTime(getDemoWeekTimestamp(`log-${endpoint.id}-3`))}] [ALERT] LSASS process memory read query recorded on PID 652 by NT AUTHORITY\\SYSTEM`,
+    `[${formatISTDateTime(getDemoWeekTimestamp(`log-${endpoint.id}-4`))}] [INFO] Connection established: RDP session from 10.120.40.112:54890`,
+    `[${formatISTDateTime(getDemoWeekTimestamp(`log-${endpoint.id}-5`))}] [INFO] DNS lookup: ad-dc-windows-01.astra.internal resolved to ${endpoint.ip}`,
   ];
 
   // Playbook recommendations

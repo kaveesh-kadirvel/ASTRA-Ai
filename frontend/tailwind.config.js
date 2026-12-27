@@ -8,52 +8,65 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "#F6F8FB",
-        foreground: "#0f172a", // Deep slate text
+        background: "#080A0D",
+        foreground: "#F0F1EB",
         card: {
-          DEFAULT: "#ffffff", // Clean white cards
-          foreground: "#0f172a",
-          border: "#e2e8f0",   // Soft slate borders
+          DEFAULT: "#111619",
+          foreground: "#F0F1EB",
+          border: "rgba(255, 255, 255, 0.13)",
         },
         popover: {
-          DEFAULT: "#ffffff",
-          foreground: "#0f172a",
+          DEFAULT: "#151D16",
+          foreground: "#F0F1EB",
         },
-        border: "#e2e8f0", // Soft system borders
-        input: "#ffffff",  // Input fields white
+        border: "rgba(255, 255, 255, 0.13)",
+        input: "#0B0E10",
+        astra: {
+          bg: "#080A0D",
+          secondary: "#0B0E10",
+          card: "#111619",
+          elevated: "#151D16",
+          accent: "#D4FF4F",
+          ink: "#F0F1EB",
+          muted: "#969B9B",
+          line: "rgba(255, 255, 255, 0.13)",
+          lineSubtle: "rgba(255, 255, 255, 0.08)",
+        },
         cyber: {
-          primary: "#3B82F6",
+          primary: "#D4FF4F",
           critical: "#EF4444",
           high: "#F59E0B",
-          medium: "#ca8a04",   // Muted gold for medium
-          low: "#22C55E",
-          neutral: "#64748b",  // Slate gray
-          muted: "#94a3b8",    // Soft slate
-          purple: "#7c3aed",   // Reserved purple accent
+          medium: "#EAB308",
+          low: "#4ADE80",
+          neutral: "#969B9B",
+          muted: "#6B7272",
+          purple: "#A78BFA",
         },
         brand: {
-          primary: "#0f172a",   // Deep slate
-          secondary: "#64748b", // Muted slate
-          accent: "#2563eb",    // Refined azure
-          accentHover: "#1d4ed8",
-          darkBlue: "#eef4ff",  // Soft blue tint
-        }
+          primary: "#F0F1EB",
+          secondary: "#969B9B",
+          accent: "#D4FF4F",
+          accentHover: "#C2EE3B",
+          darkBlue: "rgba(212, 255, 79, 0.10)",
+        },
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        sans: ["Manrope", "Inter", "system-ui", "sans-serif"],
+        mono: ["DM Mono", "JetBrains Mono", "monospace"],
       },
       boxShadow: {
-        premium: "0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.03), 0 0 0 1px rgba(0, 0, 0, 0.02)",
-        card: "0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02), 0 0 0 1px rgba(0, 0, 0, 0.04)",
+        premium: "0 12px 32px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.06)",
+        card: "0 8px 28px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04)",
+        lime: "0 0 24px rgba(212, 255, 79, 0.16)",
       },
       backgroundImage: {
-        "cyber-grid": "linear-gradient(to right, rgba(15, 23, 42, 0.015) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.015) 1px, transparent 1px)",
+        "cyber-grid":
+          "linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px)",
       },
       backgroundSize: {
-        "cyber-grid-size": "24px 24px",
-      }
+        "cyber-grid-size": "48px 48px",
+      },
     },
   },
   plugins: [],
-}
+};

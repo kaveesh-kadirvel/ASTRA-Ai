@@ -17,17 +17,17 @@ function Badge({ className, variant, severity, ...props }: BadgeProps) {
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold tracking-wide transition-premium select-none",
+        "inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.08em] transition-premium select-none whitespace-nowrap",
         {
-          "border-slate-200 bg-slate-900 text-white": activeVariant === "default",
-          "border-slate-200 bg-slate-100 text-slate-700": activeVariant === "secondary",
-          "border-slate-200 bg-transparent text-slate-700": activeVariant === "outline",
-          "border-blue-200 bg-blue-50 text-cyber-primary": activeVariant === "primary",
-          "border-red-200 bg-red-50 text-cyber-critical": activeVariant === "critical",
-          "border-amber-200 bg-amber-50 text-cyber-high": activeVariant === "high",
-          "border-yellow-200 bg-yellow-50 text-cyber-medium": activeVariant === "medium",
-          "border-emerald-200 bg-emerald-50 text-cyber-low": activeVariant === "low",
-          "border-slate-200 bg-slate-50 text-slate-600": activeVariant === "neutral",
+          "border-[#d4ff4f]/40 bg-[#d4ff4f] text-[#080a0d] font-semibold": activeVariant === "default",
+          "border-white/10 bg-white/5 text-[var(--text-secondary)]": activeVariant === "secondary",
+          "border-[var(--border)] bg-transparent text-[var(--text-secondary)]": activeVariant === "outline",
+          "border-[#d4ff4f]/30 bg-[#d4ff4f]/10 text-[#d4ff4f]": activeVariant === "primary",
+          "border-red-500/30 bg-red-500/10 text-red-400": activeVariant === "critical",
+          "border-amber-500/30 bg-amber-500/10 text-amber-400": activeVariant === "high",
+          "border-yellow-500/30 bg-yellow-500/10 text-yellow-300": activeVariant === "medium",
+          "border-emerald-500/30 bg-emerald-500/10 text-emerald-400": activeVariant === "low",
+          "border-white/10 bg-white/[0.04] text-[var(--text-muted)]": activeVariant === "neutral",
         },
         className
       )}

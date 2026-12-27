@@ -16,25 +16,35 @@ import { EmptyState } from "../../components/ui/EmptyState";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { cn } from "../../utils/cn";
 import { Endpoint } from "../../types";
+import { PageHeader, ErrorState, LoadingState } from "../../components/astra";
 
 export function EndpointsPage() {
   const navigate = useNavigate();
-  const { data: endpoints, isLoading } = useEndpointsData();
+  const { data: endpoints, isLoading, isError, refetch } = useEndpointsData();
   const [search, setSearch] = useState("");
   const [osFilter, setOsFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
 
-  if (isLoading || !endpoints) {
+  if (isError && !endpoints) {
     return (
       <div className="space-y-6">
-        <div className="h-10 w-48 bg-slate-200/60 animate-pulse rounded-md" />
-        <Skeleton className="h-12 w-full rounded-md" />
-        <Skeleton className="h-[280px] w-full mt-4 rounded-md" />
+        <PageHeader kicker="03 / Asset Inventory" title="Endpoints" description="Audit monitored devices, OS builds, and live resource health." />
+        <ErrorState title="Could not load endpoints" onRetry={() => refetch()} />
       </div>
     );
   }
 
-  const filteredEndpoints = endpoints.filter((ep: Endpoint) => {
+  if (isLoading && !endpoints) {
+    return (
+      <div className="space-y-6">
+        <PageHeader kicker="03 / Asset Inventory" title="Endpoints" description="Audit monitored devices, OS builds, and live resource health." />
+        <LoadingState label="Loading monitored endpoints..." />
+      </div>
+    );
+  }
+
+  const endpointList = endpoints || [];
+  const filteredEndpoints = endpointList.filter((ep: Endpoint) => {
     const matchesSearch = 
       ep.hostname.toLowerCase().includes(search.toLowerCase()) ||
       ep.ip.toLowerCase().includes(search.toLowerCase()) ||
@@ -59,7 +69,7 @@ export function EndpointsPage() {
           </p>
         </div>
         <div>
-          <Button variant="ghost" size="icon" className="h-7 w-7 text-slate-400" onClick={() => navigate("/")}>
+          <Button variant="ghost" size="icon" className="h-7 w-7 text-slate-400" onClick={() => navigate("/dashboard")}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </div>

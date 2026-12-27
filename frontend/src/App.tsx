@@ -6,6 +6,7 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Skeleton } from "./components/ui/Skeleton";
 
 // Dynamic Named Imports with Code-Splitting
+const HomePage = lazy(() => import("./pages/Home/HomePage").then(m => ({ default: m.HomePage })));
 const RoleSelectionPage = lazy(() => import("./pages/Login/RoleSelectionPage").then(m => ({ default: m.RoleSelectionPage })));
 const LoginPage = lazy(() => import("./pages/Login/LoginPage").then(m => ({ default: m.LoginPage })));
 const DashboardPage = lazy(() => import("./pages/Dashboard/DashboardPage").then(m => ({ default: m.DashboardPage })));
@@ -44,16 +45,19 @@ export function App() {
       <Router>
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
+            {/* Public ASTRA AI Homepage */}
+            <Route path="/" element={<HomePage />} />
+
             {/* Public Authentication sector */}
             <Route element={<AuthLayout />}>
               <Route path="/login" element={<RoleSelectionPage />} />
-              <Route path="/admin-login" element={<LoginPage title="Administrator Login" subtitle="Full system access" role="admin" accentColor="blue" redirectPath="/" />} />
-              <Route path="/analyst-login" element={<LoginPage title="Security Analyst Login" subtitle="Threat investigation workspace" role="analyst" accentColor="purple" redirectPath="/" />} />
+              <Route path="/admin-login" element={<LoginPage title="Administrator Login" subtitle="Full system access" role="admin" accentColor="blue" redirectPath="/dashboard" />} />
+              <Route path="/analyst-login" element={<LoginPage title="Security Analyst Login" subtitle="Threat investigation workspace" role="analyst" accentColor="purple" redirectPath="/dashboard" />} />
             </Route>
 
             {/* Secured Console Operation sectors */}
             <Route element={<ProtectedLayout />}>
-              <Route path="/" element={<DashboardPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/findings" element={<FindingsPage />} />
               <Route path="/endpoints" element={<EndpointsPage />} />
               <Route path="/endpoints/:id" element={<EndpointDetailsPage />} />

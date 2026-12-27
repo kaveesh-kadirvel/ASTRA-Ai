@@ -32,31 +32,36 @@ import { useReportsData, useGenerateReportMutation } from "../../hooks/queries/u
 import { apiClient } from "../../services/apiClient";
 import { cn } from "../../utils/cn";
 import { toast } from "sonner";
+import { PageHeader, ErrorState, LoadingState } from "../../components/astra";
 
 export function ReportsPage() {
   const navigate = useNavigate();
-  const { data, isLoading } = useReportsData();
+  const { data, isLoading, isError, refetch } = useReportsData();
   const generateReport = useGenerateReportMutation();
   
   const [isGenerating, setIsGenerating] = useState(false);
   const [progress, setProgress] = useState(0);
   const [downloadingStates, setDownloadingStates] = useState<Record<string, boolean>>({});
 
-  if (isLoading || !data) {
+  if (isError && !data) {
     return (
       <div className="space-y-6">
-        <div className="h-10 w-48 bg-slate-200/60 animate-pulse rounded-md" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Skeleton className="h-[100px] w-full rounded-md" />
-          <Skeleton className="h-[100px] w-full rounded-md" />
-          <Skeleton className="h-[100px] w-full rounded-md" />
-        </div>
-        <Skeleton className="h-[280px] w-full mt-4 rounded-md" />
+        <PageHeader kicker="08 / Compliance & Exports" title="Reports" description="Generate and export SOC compliance summaries and threat trends." />
+        <ErrorState title="Could not load reports" onRetry={() => refetch()} />
       </div>
     );
   }
 
-  const { reports } = data;
+  if (isLoading && !data) {
+    return (
+      <div className="space-y-6">
+        <PageHeader kicker="08 / Compliance & Exports" title="Reports" description="Generate and export SOC compliance summaries and threat trends." />
+        <LoadingState label="Loading compliance reports..." />
+      </div>
+    );
+  }
+
+  const { reports } = data || { reports: [] };
 
   // Chart 1: Severity Trends (AreaChart)
   const severityTrendData = [
@@ -178,7 +183,7 @@ export function ReportsPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" className="h-7 w-7 text-slate-400" onClick={() => navigate("/")}>
+          <Button variant="ghost" size="icon" className="h-7 w-7 text-slate-400" onClick={() => navigate("/dashboard")}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
 
