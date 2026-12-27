@@ -16,7 +16,7 @@ const getBaseURL = () => {
         if (hostname === "localhost" || hostname === "127.0.0.1") {
             return "http://localhost:8000";
         }
-        
+
         // If deployed to Vercel/Render, try to resolve backend based on service naming
         // Vercel name: vyuha-ai-virid.vercel.app -> Render backend: https://vyuha-backend.onrender.com
         return "https://vyuha-backend.onrender.com";
@@ -27,7 +27,7 @@ const getBaseURL = () => {
 
 export const apiClient = axios.create({
     baseURL: getBaseURL(),
-    timeout: 12000,
+    timeout: 120000,
     headers: {
         "Content-Type": "application/json",
     },
